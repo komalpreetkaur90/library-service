@@ -124,3 +124,23 @@ export const getRecommendations = (req: Request, res: Response): void => {
         });
     }
 };
+
+export const getAvailableBooks = (req: Request, res: Response): void => {
+    try {
+        const availableBooks = bookService.getAvailableBooks();
+        res.status(HTTP_STATUS.OK).json({
+            message: "Available books retrieved",
+            data: availableBooks,
+            count: availableBooks.length,
+        });
+    } catch (error) {
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+            message: "Error retrieving available books",
+        });
+    }
+};
+
+export const getAvailableBooks = (): Book[] => {
+    const availableBooks = books.filter(book => !book.isBorrowed);
+    return structuredClone(availableBooks);
+};
