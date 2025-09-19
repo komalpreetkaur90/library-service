@@ -139,8 +139,3 @@ export const getAvailableBooks = (req: Request, res: Response): void => {
         });
     }
 };
-
-export const getAvailableBooks = (): Book[] => {
-    const availableBooks = books.filter(book => !book.isBorrowed);
-    return structuredClone(availableBooks);
-};
